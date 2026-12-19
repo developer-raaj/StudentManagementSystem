@@ -1,0 +1,17 @@
+package com.student.repository;
+
+import com.student.entity.Student;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface StudentRepository extends JpaRepository<Student, Long> {
+
+    // Get Student By Course
+    List<Student> getStudentsByCourseIgnoreCase(String course);
+
+    // Search Student By Name
+    List<Student> getStudentsByNameIgnoreCase(String name);
+}

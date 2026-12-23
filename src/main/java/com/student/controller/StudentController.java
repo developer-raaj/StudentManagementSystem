@@ -46,7 +46,7 @@ public class StudentController {
     public ResponseEntity<Student> getStudentById(@PathVariable Long id) {
         Student getStudent = studentService.getStudentById(id);
 
-        return new ResponseEntity<>(getStudent, HttpStatus.FOUND);
+        return new ResponseEntity<>(getStudent, HttpStatus.OK);
     }
 
     // 5. GET ALL STUDENTS

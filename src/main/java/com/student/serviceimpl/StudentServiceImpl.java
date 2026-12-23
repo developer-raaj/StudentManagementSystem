@@ -1,6 +1,7 @@
 package com.student.serviceimpl;
 
 import com.student.entity.Student;
+import com.student.exception.StudentNotFoundException;
 import com.student.repository.StudentRepository;
 import com.student.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +25,7 @@ public class StudentServiceImpl implements StudentService {
     public Student updateStudent(Long id, Student newStudent) {
 
         Student existingStudent = studentRepository.findById(id)
-                .orElseThrow(() -> new NullPointerException("Enter valid ID"));
+                .orElseThrow(() -> new StudentNotFoundException("Student Not Found With ID: "+ id));
 
         existingStudent.setName(newStudent.getName());
         existingStudent.setEmail(newStudent.getEmail());
@@ -41,17 +42,17 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public String deleteStudent(Long id) {
-        studentRepository.deleteById(id);
-        String msg = "Student deleted successfully with id: "+id;
-
-        return msg;
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() -> new StudentNotFoundException("Student Not Found With ID: " + id));
+        studentRepository.delete(student);
+        return "Student Deleted Successfully With ID: " + id;
     }
 
     @Override
     public Student getStudentById(Long id) {
 
         Student getStudent = studentRepository.findById(id)
-                .orElseThrow(() -> new NullPointerException("Enter valid ID"));
+                .orElseThrow(() -> new StudentNotFoundException("Student Not Found With ID: "+ id));
 
         return getStudent;
     }
